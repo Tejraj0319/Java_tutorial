@@ -1,42 +1,10 @@
-- variable is container(memory block of ram) to store value.
-- memory block of ram stores binary value(e.g 4 -> 110)
-
-- int firstNo = 4;
-     int -> datatype
-     firstNo -> variable name/identifier
-     4 -> Literal/value stored
-
-- java is statically typed language.
-
-  DATA TYPES: 
-  1) Primitive datatype
-  2) Non-primitive datatype
-
-1) Primitive datatype
-   I. Integer -> byte, short, int, long
-   II. Real no -> float, double
-   III. Character -> char
-   IV. Boolean -> boolean (either "true" or "false" only 2 values exists)
-
-- byte (8 bit), short(16 bit), int(32 bit), long(64 bit)  all these have different ranges.
-- Every num in java is signed num (can represent +ve and -ve num)
-- To find biggest num you can store in any bit formula is (2^n-1) 
-(e.g. 2 bit -> 2^2-1 = 4-1 = 3)
-
-- float(32 bit) also known as single precision, double(64 bit) also known as Double precision.
-- To use float you need to define "f" at end of num (java by default consider real num as double) e.g: float xyz = 10.24f
-
-- Char(16 bit) stores any unicode chars and its value is stored in binary format.
-     e.g: 'A' has the Unicode value 65 (ASCII value). Decimal 65 is stored as binary 0000000001000001.
-
-int x = 5; (declaration and defining)
-int x; (declaration)
-x = 5; (definition)
+➤ VARIABLES
+➤ GARBAGE COLLECTOR
 
 - KEYWORDS: words that we can't use by any means (reserved words by PL) in java there are total 68 keywords.
 
 
------------------------------------------------------------------------------- Day2 ----------------------------------------------------------------------------------
+------------------------------------------------------------------------------ Day1 ----------------------------------------------------------------------------------
 
 HAW TO STORE -VE NUM IN JAVA?
 
@@ -104,7 +72,7 @@ HAW TO REPRESENT FLOATING NUM?
 
 
 
------------------------------------------------------------------------------- Day3 -----------------------------------------------------------------------------------
+------------------------------------------------------------------------------ Day2 -----------------------------------------------------------------------------------
 
 TYPE CONVERSION AND TYPE PROMOTIONS
 
@@ -135,32 +103,36 @@ Two types:
          - In this case both c & p is pointing to object of Child.
          - but still p is original reference of Parent
          - and c is fully represent to Child and can access both Parent and Child class members.
-
-
-
  
 
 
------------------------------------------------------------------------------- Day4 -----------------------------------------------------------------------------------
+------------------------------------------------------------------------------ Day3 -----------------------------------------------------------------------------------
 
-JAVA OPERATORS
-  1) Arithmetic Operators (+, -, /, %, *, +=, -=, /=, %= , *=, ++, --)
-  2) Relational Operators (==, !=, <, >, <=, >=)
-  3) Bitwise Operators (&, |, ^, ~, >>, <<, >>>, &=, |=, ^=, >>=, <<=,  >>>= )
+➤ JAVA OPERATORS
+- Operators are special symbols used to perform operations on operands.
+- Operators are backbone of expression, decision statements, calculations and algorithms.
+- An operand can be literal , expression
+* Classification of operators:
+1) Based on no of operands
+   ↪ Unary Operators
+   ↪ Binary Operators
+   ↪ Ternary Operators
+2) Based on Operation:
+  ↪ Arithmetic Operators (+, -, /, %, *, ++, --)
+  ↪ Assignment operators (=)
+  ↪ Compound assignment operators (+=, -=, /=, %= , *=)
+  ↪ Logical operator (&&, ||, !)
+  ↪ Relational / Comparison Operators (==, !=, <, >, <=, >=)
+  ↪ Conditional Operators (?, :)
+  ↪ increment and Decrement operator (++, --)
+  ↪ Bitwise Operators (&, |, ^, ~, >>, <<, >>>, &=, |=, ^=, >>=, <<=,  >>>= )
       ~ is unary operator(works for only one operand e.g. ~a). Reverse the value
       ^ odd no of one's (e.g. 0 1  = 1, 1 0 = 1)
       to calculate any LEFT SHIFT formula is (a << n = a * 2^n) example : 7 << 3 = 7 * (2^3) = 7 * 8 = 56
       to calculate any RIGHT SHIFT formula is (a >> n = a / 2^n) example : 7 >> 3 = 7 / (2^3) = 7 / 8 = 0.875
 
 
-  "=" means you are assigning value of RHS to LHS
-
-
-
-
-
-
------------------------------------------------------------------------------- Day5 -----------------------------------------------------------------------------------
+------------------------------------------------------------------------------ Day4 -----------------------------------------------------------------------------------
 FOR, WHILE, DO-WHILE, BREAK, CONTINUE
 
 WHILE LOOP:
@@ -186,7 +158,7 @@ WHILE LOOP:
 
 
 From here we are starting those 19 videos imp to learn for selenium.....!
------------------------------------------------------------------------------- Day6 -----------------------------------------------------------------------------------
+------------------------------------------------------------------------------ Day5 -----------------------------------------------------------------------------------
 
 📌 JAVA FUNCTIONS DEEP DIVE | RECURSION | METHOD OVERLOADING
 
@@ -242,7 +214,7 @@ greet("Rajesh")
    - "RECURSIVE CALL" to achieve recursion(method call itself).
    
 
-
+------------------------------------------------------------------------------ Day6 -----------------------------------------------------------------------------------
 
 📌 OOP's | CLASSES, OBJECT | NEW KEYWORD #12
 
@@ -587,6 +559,7 @@ Why?
 - have no return type.(It's only work is to initialize an object)
 - Constructors are not inherited or overridden.
 - but we can involve it from subclass using super() key word.
+- Constructors not inherited, but constructor chaining occurs.
 
 💡 Subclass can access "PUBLIC", "PROTECTED" members from superclass no matter what package subclass is in.
 
@@ -599,6 +572,7 @@ WHY both methods must be static?
 
 * Types of inheritance
 ↪ Single Inheritance
+- Single inheritance in Java is when a single subclass inherits properties and methods from one superclass.
 
 ↪ Multilevel Inheritance
 - A class inherits from another class forming chain of inheritance is known as Multilevel Inheritance. 
@@ -610,14 +584,42 @@ WHY both methods must be static?
 class B extends A  so B has all properties of A.
 class C extends B so class C has all properties of B.
 so class C ultimately has all properties of class A.
+- super: Refers to the immediate parent class.
 
 ↪ Hierarchical Inheritance
-↪ Multiple Inheritance
+-  When more than one specialized class extends to same generalized class then it is known as Hierarchical Inheritance.
+-  Suppose "A" is generalized class/parent class/ superclass and if "B","C","D" are extending to "A" then this behavior is known as Hierarchical Inheritance.
+           A
+         / | \
+        /  |  \
+       B   C   D
+
 ↪ Hybrid Inheritance
+- Hybrid inheritance in Java is a combination of two or more types of inheritance—such as single, multilevel, hierarchical and multiple inheritance.
+Wait what multiple inheritance?
+- YES, In hybrid inheritance, multiple inheritance is achieved by interface implementation.
 
+You can implement hybrid inheritance in two main ways:
+  1. Mixing Classes and Interfaces:
+  -  A class extends a single parent class while simultaneously implementing one or more interfaces.
+  2. Combining Supported Class Types:
+  - Mixing hierarchical and multilevel inheritance using classes alone.
 
+↪ Multiple Inheritance
+ - It is reverse of Hierarchical
+ - Type of inheritance where one specialized object is inheriting from 2 or more generalized objects.
 
+ generalized obj1             generalized obj2
+             ↖︎                 ↗︎
+                Specialized obj
 
+- But since one class can extend only one class this inheritance is not possible.
+Why class can extend only one class?
+- it will cause "ambiguity".
+- This problem is called as "diamond problem" in java to avoid it.
+- This multiple inheritance can be achieved this kind of behavior through "interface"
+
+"All these are executes IS-A relation"
 
 
 ➤ Composition (HAS-A)
@@ -982,18 +984,6 @@ e.g.
 ------------------------------------------------------------------------------ Day13 ----------------------------------------------------------------------------------
 
 📌 Java Generics Deep Dive | Bounded Types using extends | Java Full Course #27
-➤ 
-   - Java is typed lang.
-   - there are rules to store the data.
-
-* UpCasting and DownCasting
-- UpCasting
-int x = 4;
-long y = x; // Implicit conversion
-- DownCasting
-long l = 12345678901234567890
-int x = (int)l; //explicit conversion
-
 
 ➤ Generics
    - On object you can store any type of data.(universal datatype)
@@ -1422,7 +1412,6 @@ EXTRA NOTES:
 
    System.out.println(s1 == s2);       // false
    System.out.println(s1.equals(s2));  // true
-
 
 
 6) Why can't we write print statements directly inside a Java class?
