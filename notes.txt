@@ -621,10 +621,58 @@ Why class can extend only one class?
 
 "All these are executes IS-A relation"
 
+➤ HAS-A 
+Steps to achieve HAS-A relationship
+1. Create a dependent class.
+2. Create a depending (owner) class.
+3. Declare a reference variable of the dependent class inside the depending class.
+4. Establish the relationship by assigning an object reference.
 
-➤ Composition (HAS-A)
+➤ Aggregation (weak HAS-A)
+2. Late instantiation – Commonly used in Aggregation
+- Aggregation represent "whole" "part" relationship, Where "whole" has a "part" but part can exist independently if whole destroyed.
+e.g.
+CSK(whole) ◇── Players(part)
+if CSK is no more still Players can exist and can play from other team
 
+Haw to achieve?
+- The dependent object is created independently, outside the depending object.
+- Its reference is supplied when required.
+- This can be done using a constructor, setter method or helper method.
+- Represents weak ownership.
 
+➤ Composition (strong HAS-A)
+1. Early instantiation – Commonly used in Composition
+- Composition is the strictest form of aggregation. The "part" cannot exist without the "whole." If the parent object is destroyed, the child object is destroyed along with it.
+e.g.
+House ◆── Rooms
+
+Haw to achieve?
+- The dependent object is created while creating the depending object.
+- Usually, the dependent object is instantiated inside the depending class constructor.
+- Represents strong ownership.
+
+➤ Association (General relationship)
+- Association represents a general relationship between two classes where objects interact with or communicate with each other.
+- Neither object is considered a part of the other.
+- Both objects can exist independently.
+- There is no ownership relationship.
+e.g.
+Teacher ⇄ Student
+A Teacher teaches Students, and Students learn from Teachers.
+
+How to achieve?
+- Create two independent classes.
+- Create objects of both classes independently.
+- Establish a relationship using object references.
+- This can be done using a constructor, setter method, helper method or method argument.
+- Association can be unidirectional or bidirectional.
+- Neither object owns the other.
+
+💡 Remember:
+- Association → General relationship (Uses / Interacts-With).
+- Aggregation → Weak HAS-A (Whole–Part).
+- Composition → Strong HAS-A (Whole–Part).
 
 
 ------------------------------------------------------------------------------ Day9 -----------------------------------------------------------------------------------
