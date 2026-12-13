@@ -1,7 +1,177 @@
-➤ VARIABLES
-➤ GARBAGE COLLECTOR
+➤ What is Java?
+Java is a high-level, statically typed, platform-independent programming language.
+- High-level: Easy for humans to read and understand.
+- Statically typed: Variable types are checked at compile time.
+- Platform-independent: Java bytecode can run on different operating systems using their respective JVM implementations.
+Remember: Write Once, Run Anywhere (WORA).
 
-- KEYWORDS: words that we can't use by any means (reserved words by PL) in java there are total 68 keywords.
+2. How Does Java Work?
+- We write Java source code in a .java file.
+- The Java compiler (javac) compiles the source code.
+- The compiler generates a .class file containing bytecode.
+- The JVM (Java Virtual Machine) loads and executes the bytecode.
+
+💡 JVM → Executes Java bytecode.
+💡 JRE → Provides the environment and libraries required to run Java applications.
+💡 JDK → Provides tools required to develop Java applications, including the compiler.
+
+➤ DATATYPE
+- Datatype defines type of data and size of data which we store inside memory(variable).
+- Data type prints only that data type value.
+
+💡 NOTE : Using datatype in java is mandatory cause java is "statically typed language".
+
+There are 2 types of datatype:
+1) primitive datatype
+- Helps programmer to create container to store single value data.
+- Variable crated using primitive datatype is known as primitive variables.
+- All primitive datatype in java are keywords so we cannot alter them.
+- They are fix in size
+- All primitive datatype in java has default value.
+
+UNICODE : All type of char (multi language e.g.english, मराठी etc.)
+         - In java unicode ranges from 0 to 65535.
+
+↪ byte
+- Byte is primitive datatype in java which is used to store integer literals
+- Size of 1 byte is 8 bits
+- range of byte is -128 min value to 127 max value
+- Default value is 0.
+
+↪ short
+- short is primitive datatype in java which is used to store integer literals
+- Size of short is 2 byte is 16 bits
+- range of byte is -32768 min value to 32767 max value
+- Default value is 0.
+
+↪ int
+- int is primitive datatype in java which is used to store integer literals
+- Size of int is 4 byte is 32 bits
+- range of byte is -2147483648 min value to 2147483647 max value
+- Default value is 0.
+
+↪ long
+- long is primitive datatype in java which is used to store integer literals
+- Size of long is 8 byte is 64 bits
+- range of byte is -9.2 * 10^18 min value to 9.2 * 10^18 max value
+- Default value is 0.
+
+↪ float
+- float is primitive datatype in java which is used to store floating point numbers.
+- Size of float is 4 byte is 32 bits
+- range of byte is 1.4E-45 min value to 3.402E38 max value
+- Default value is 0.0
+
+↪ double
+- double is primitive datatype in java which is used to store floating point numbers.
+- Size of double is 8 byte is 64 bits
+- range of byte is 4.9E-324 min value to 1.79E308 max value.
+- Default value is 0.0
+
+↪ char
+- char in java is keyword and primitive data type used to store character literals 
+- size of char is 2 bytes and 16 bit 
+- its range is 0 to 65535 
+- default value of char is null,0,'\u0000' 
+- char lateral are in closed in a single quotes 
+- Every char literal has Unicode value ranges from 0 to 65535 in Java in which 0 to 127 is ASCII range (American standard code for information interchange) 
+- internally char is treated as number so we can perform operation on them similar to number data type -Char is unsigned datatype i.e we don't have a sign bit because of which we can't store negative values in it if we want to store then we have to perform explicit type casting.
+
+↪ boolean
+- boolean is keyword and primitive data type in Java we use to store logical values such as true and false 
+- size of Boolean is undefined and it may different from language to language 
+- typically in Boolean[] each element occupies 1 bit of memory 
+- internally boolean uses one bit of memory for performance optimization 
+- default is false (off state value) 
+💡 NOTE: boolean widely used in control flow statement such as if, if-else, ladder, while, do-while etc. - most of the operator uses boolean as their return type like relational operator, logical operator and conditional operator.
+
+2) Non-primitive datatype
+- Every non-primitive datatype has default value 'null'
+↪ String
+↪ array
+↪ object
+↪ wrapper classes
+↪ Interfaces
+↪ Enums
+You will learn some of them in oops.
+
+
+➤ VARIABLES
+- variable is a place or container where we store data 
+- variable is named memory location used to store data that can be changed during program execution 
+- without variable program would be static and useless 
+- variable makes program flexible and dynamic 
+- purpose of variable
+   I. store data temporary 
+   II. reusability 
+   III. dynamic behaviour 
+   IV. input handling 
+* terminology: 
+1) variable declaration:
+   - syntax: datatype variableName 
+   e.g. int a;
+   - creating a variable and declaring its data type is known as variable declaration
+
+2)Variable initialization 
+  - syntax datatype variableName = expression/literal 
+  e.g. int a = 10;
+  - a process of assigning initial value to the variable is known as variable initialization 
+3) variable declaration and initialization 
+   - syntax datatype variableName = expression/literal 
+4) re initialization:
+  - process in which value is assigned to variable after initialization is known as re-initialization 
+5) variable utilization:
+   - process in which value of variable to another variable.
+
+Classification of variable
+1) Based on datatype : primitive and non-primitive
+2) Based on scope:
+   ↪ local:
+   - Variable created inside any another block other than a class block is known as local variable
+   - local variable are stored inside "stack frame" 
+   - they are not assigned with default values so we cannot utilize them without initialization 
+   - scope of local variable is only in block where it has been declared 
+   - It cannot use access modifiers in its declaration
+        
+    ↪   global                  
+      ↙        ↘                  
+   static    non-static
+   - A variable created inside a class block is known as global variable 
+   - global variable classified into two types static variable non static variable 
+   1. static variable:
+   - variable created inside class block and content static keyword is known as static variable 
+   2. non static variable:
+   - variable created inside class block and does not contain a static keyword is known as non static  - variable inside method area the assignment with default value at a time of class loading 
+   - We can use global variable without initialization because the assignment with default value 
+   - global variable can have any access modifier in its declaration 
+   - scope of global variable is a class block.
+
+3) Based on modification : final and non-final   
+
+
+➤ GARBAGE COLLECTOR (GC)
+1. What is Garbage Collector?
+- Garbage Collector (GC) is a feature of Java that automatically manages memory.
+- It removes unused objects from Heap Memory.
+- It is managed by the JVM (Java Virtual Machine).
+- It helps prevent memory wastage.
+- We cannot explicitly destroy an object in Java.
+- We cannot force the Garbage Collector to execute.
+
+2. Why is Garbage Collector Needed?
+- To free memory occupied by unused objects.
+- To improve memory utilization.
+- To reduce manual memory management.
+- To prevent memory exhaustion caused by unnecessary objects.
+
+3. How Does Garbage Collector Work?
+- Objects are created and stored in Heap Memory.
+- When an object is no longer reachable by the application, it becomes eligible for garbage collection.
+- The JVM identifies unreachable objects.
+- The Garbage Collector reclaims the memory occupied by those objects.
+- The reclaimed memory becomes available for new objects.
+
+💡 KEYWORDS: words that we can't use by any means (reserved words by PL) in java there are total 68 keywords.
 
 
 ------------------------------------------------------------------------------ Day1 ----------------------------------------------------------------------------------
@@ -76,6 +246,11 @@ HAW TO REPRESENT FLOATING NUM?
 
 TYPE CONVERSION AND TYPE PROMOTIONS
 
+➤ Remember this diagram:
+💡 byte → short → int -> long → float → double
+                  ↗
+               char
+
 Two types:
  1) Implicit (Widening Casting)
      - Rule for implicit conversion: Destination datatype should be wider than source datatype.(e.g. byte -> int)
@@ -103,12 +278,101 @@ Two types:
          - In this case both c & p is pointing to object of Child.
          - but still p is original reference of Parent
          - and c is fully represent to Child and can access both Parent and Child class members.
- 
 
 
 ------------------------------------------------------------------------------ Day3 -----------------------------------------------------------------------------------
+➤ Tokens
+- Tokens are the smallest unit of programming lang
+- They are basic building block of PL
+- Every program is made above by using sequence of 'tokens' just sentence is made of 'words'.
+* There are 6 types of tokens:
+1. KEYWORD
+2. IDENTIFIERS
+3. COMMENTS
+4. SEPARATORS
+5. LITERALS
+6. OPERATORS
 
-➤ JAVA OPERATORS
+1. keywords
+- Keywords are predefined word which are already known to compiler and interpreter 
+- keywords are recognized by compiler and it can't be used as an identifier 
+- if we use keyword as an identifier it will throw an error "not a statement" which is compile time error 
+- keywords also define the structure of program
+- In java there are 67 keywords 
+- Java contains almost double number of keywords as compare to python because programmer have controlled access and can define how classes and members behave 
+- In Java all keywords are written in lower case 
+- keywords cannot be altered or changed
+
+
+2. IDENTIFIERS
+- An identifier is name given by programmer to various members in programming language.
+- members such as class, variable, method, function, package, and specially for record, annotation,interface 
+* rules of identifier:
+- cannot start with a digit 
+- you cannot use keywords as an identifier 
+- it can have Unicode character 
+- we cannot use space in between character 
+- we can only use two special character '$' and '_'
+💡 NOTE: identifier name can have any length we cannot use space between cause it breaks a word and form multi words so use '_' as a replacement of space we can also use '_' in literals.
+- '_' in java is keyword.
+
+
+3.COMMENTS
+- Comments are non-executable statements written inside a program.
+- They are used to explain or describe the code.
+- Comments are ignored by the Java compiler.
+- They do not affect program execution.
+* Types of Comments in Java
+↪ Single-Line Comment
+- Used to write comments on a single line.
+- Begins with //.
+↪ Multi-Line Comment
+- Used to write comments across multiple lines.
+- Begins with /* and ends with */.
+↪ Documentation Comment
+- Used to generate standard documentation for Java classes, methods, constructors, etc.
+- Begins with /** and ends with */.
+- Used by the Javadoc tool to generate API documentation.
+
+
+4. SEPARATORS
+- Separators are special character in Java which are used to separate block of code, values, statements, expressions and elements of program 
+- they helps compiler to understand structure and boundary in program 
+- separator organizes code for better scalability and compiler processing
+- they are not operator so don't perform any operations 
+- missing or misused separator can create compile time error
+* List of Separators:
+  .
+  :
+  ::
+  ;
+  ,
+  {}
+  []
+  ()
+  @
+  ...
+  =
+  ⟶
+
+
+5. LITERALS
+- Literals are fixed values written directly in a Java program.
+- They represent constant values assigned to variables.
+- Literals can represent numbers, characters, strings, boolean values, etc.
+* Two Types of literals
+I.Single value literals
+↪ Integer Literal
+↪ Floating-Point Literal
+↪ Boolean Literal
+↪ Character Literal
+II.Multi-value literals
+↪ Array
+↪ List
+↪ String
+
+
+6. OPERATORS
 - Operators are special symbols used to perform operations on operands.
 - Operators are backbone of expression, decision statements, calculations and algorithms.
 - An operand can be literal , expression
@@ -156,8 +420,6 @@ WHILE LOOP:
    11. Common mistake: A semicolon immediately after `while (condition);` creates an empty loop body.
 
 
-
-From here we are starting those 19 videos imp to learn for selenium.....!
 ------------------------------------------------------------------------------ Day5 -----------------------------------------------------------------------------------
 
 📌 JAVA FUNCTIONS DEEP DIVE | RECURSION | METHOD OVERLOADING
@@ -263,7 +525,6 @@ Human -> can be student(if in school)
 
 💡 function/method is behavior.
 
- 
 
 ------------------------------------------------------------------------------ Day7 -----------------------------------------------------------------------------------
 
@@ -415,7 +676,6 @@ Note- local variables do not have default values only instance variables have. d
 
 
 
-
 ➤ FINAL keyword
    - Final keyword is used to restrict changes and make code more secure.
    - It can be applied to variables, methods, and classes.
@@ -429,7 +689,6 @@ Note- local variables do not have default values only instance variables have. d
       - We can make parameters as final.
 
 - You can make any variable "static" and "final" both at time.
-
 
 
 ------------------------------------------------------------------------------ Day8 -----------------------------------------------------------------------------------
@@ -535,8 +794,6 @@ src/
        e.g. 
          import java.util
          import java.io
-
-
 
 
 ➤ INHERITANCE (IS-A)
@@ -738,8 +995,6 @@ How to achieve?
 - The second approach is called "Upcasting" and is commonly used for "runtime polymorphism".
 
 
-
-
 ➤ INTERFACES 
    - Use to achieve abstraction and support multiple inheritance.
    - Interface has nothing to do objects.
@@ -819,7 +1074,6 @@ QUE] Why Interface is an "contract"?
 - If subclass defined static method with same signature static method in superclass then method in subclass hides the method from superclass this is known as method hiding.(It does not overrides the method it hides the method...)
 
 
-
 ------------------------------------------------------------------------------ Day10 ----------------------------------------------------------------------------------
 
 📌 AutoBoxing, Abstract classes & POJOs | Java Full Course #18
@@ -877,7 +1131,6 @@ use cases:
 - A POJO typically contains private fields with corresponding getter and setter methods.
 - POJOs are commonly used to encapsulate data and represent entities in an application.
 - No need of hard coded business logic but you can.
-
 
 
 ------------------------------------------------------------------------------ Day11 ----------------------------------------------------------------------------------
@@ -955,10 +1208,6 @@ Q] Why char[] to byte[]:
    e.g. राजेश =  | ? | ? | ? | ? | ? | ? | 
    Like this  = | ? | ? |,  |  ? | ? |,  | ? | ? | 
    ? = something unicode value.
-   
-
-
-
 
 
 ------------------------------------------------------------------------------ Day12 ----------------------------------------------------------------------------------
@@ -1025,8 +1274,6 @@ e.g.
    so str1.equals(str2)  -----> false;
    why?
    - Because stringbuilder/stringbuffer do not override .equals() method from Object class.
-
-
 
 
 ------------------------------------------------------------------------------ Day13 ----------------------------------------------------------------------------------
@@ -1112,10 +1359,6 @@ e.g. class Animal{}
                        +----------------+
 
 
-
-
-
-
 ------------------------------------------------------------------------------ Day14 ----------------------------------------------------------------------------------
 
 📌 Java Collection Framework Explained | Data Structures + Complete Hierarchy | Java Full Course #29
@@ -1150,9 +1393,6 @@ e.g. class Animal{}
     - clear() : remove all elements
 
     - size() : get total elements
-
-
-
 
 
 ------------------------------------------------------------------------------ Day14 ----------------------------------------------------------------------------------
@@ -1244,7 +1484,6 @@ while(it.hasNext()){
 THIS FUNCTIONALITY REMAIN SAME FOR ALL COLLECTIONS WITH SOME DIFF FEATURES AS PER COLLECTION.
 
 
-
 ➤ ForEach loop
    Naw look at this code don't you feel its complex not easy to understand?
 
@@ -1295,11 +1534,6 @@ III. remove()
 💡 Iterator does not have an add() method, cause it designed mainly for traversing a collection
 
 
-
-
-
-
-
 ------------------------------------------------------------------------------ Day15 ----------------------------------------------------------------------------------
 
 
@@ -1319,10 +1553,7 @@ collection <> c = any_concrete_class
 - Collection contains all those methods which are common among all collections.
 
 
-
 ------------------------------------------------------------------------------ Day16 ----------------------------------------------------------------------------------
-
-
 
 📌 Objects Deep Dive | Size, Call by Value vs Reference | Shallow vs Deep Copy | Java Full Course #14
 
@@ -1391,14 +1622,11 @@ What happens to r after the method finishes?
 💡💡💡 Remember: Java passes a copy of the reference value, "NOT ACTUAL REFERENCE VARIABLE" itself. Therefore, Java is call by value.
 
 
-
 ------------------------------------------------------------------------------ Day17 ----------------------------------------------------------------------------------
-
 
 
 📌 Most Important Class in Java | Object Class (equals, hashCode, toString)
 
-➤ 
   - Every class in java inherit to object class if that class do not extend any other class.
   e.g. class Human{}
        class Boy extends Human{}
@@ -1429,8 +1657,6 @@ What happens to r after the method finishes?
   ↪ public final wait()
   ↪ public final native notify()
   ↪ public final native notifyAll()
-
-
 
 
 EXTRA NOTES: 
@@ -1466,3 +1692,11 @@ EXTRA NOTES:
    - A class body is used to declare members such as variables, methods, constructors, and blocks.
    - Standalone executable statements like System.out.println() cannot be written directly inside a class.
    - To execute statements, we must place them inside a method, constructor, or initialization block.
+
+7) what is the max number of dimensions supported by java of why?
+- java supports max 255 dimensions in array.
+- Java uses java bytecode instructions to support/create Java array (set of commands from bytecode).
+- int[][][][] // 4 dimensions
+- dimension operand is unsigned byte that must be >=1 if it represents no of dimensions of which array to be created.
+- byte = 8 bit binary has 2 values 0 & 1. so it can store upto 0 to 2^8-1 = 255. (-1 cause array cannot be of 0 dimension)
+- Why they took "byte instructions" and not long or int for this there is no official documentation out there but we can say that to make JVM compact and save space.-
