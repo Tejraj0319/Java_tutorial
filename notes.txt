@@ -937,15 +937,27 @@ How to achieve?
 📌 ABSTRACTION & POLYMORPHISM | ABSTRACT CLASS VS INTERFACES #17
 
 ➤ ABSTRACTION 
-   - the process of focusing on what it does rather than or ignoring haw it does.
-   e.g. Car, ATM machine
+   - hiding implementation and provide only services to end user is called abstraction.
+   - the process of focusing on what it does and ignoring haw it does.
+   e.g. Car, ATM machine, Google Map
+
+   * 3 layers:
+   I. Abstract layer
+   - crate abstract class/interface as parent type
+   - crate abstract method
+  II. implementation layer
+   - Create a child type and achieve inheritance with abstract class/interface
+   - override all abstract methods within child type
+ III. utilization layer
+   - Perform generalization(up-casting)
+   - using up-casted ref call the overridden methods.
+
    - Represent whatever necessary and hide implementation details.
    - In simple words:
    What to do → Shown to the user.
    How to do it → Hidden from the user.(Think with perspective of behavior)
 
 💡 CONCRETE : Means class or method with body. ( How to do it implementation provided )
-   
 
 * Types of abstraction:
   I. Low level abstraction: 
@@ -966,11 +978,19 @@ How to achieve?
         ↪ Can abstract class have static method/var? -> YES
         ↪ Can abstract class have private methods? -> YES but not abstract
         ↪ Can abstract class have final method/var? -> YES but not abstract
-        ↪ Can abstract class have no abstract method? -> YES (depends on use-case)
-     V. You have to extend the class to access the abstract class.
+        ↪ Can abstract class have any number of abstract method? -> YES (depends on use-case)
+     V. You have to extend the child class to access the abstract class.
     VI. In java multiple abstract class can extend one abstract class.
    VII. Abstract method has no body; its implementation provided by child class.
-     
+   VIII. Abstract method is always non-static
+   WHY?
+   - Abstract methods require method overriding to provide their implementation. It can have multiple implementations.
+   IX. If any class inherit abstract class then all abstract method of abstract class should be overridden by the child type.
+
+➤ concrete method:
+- method which has both declaration and definition is called concrete method.
+- concrete  methods should be non static cause they must be overridden.
+
    Syntax: abstract class car{
                 void start(){println("started")}
                 // These 2 abstract methods will accessed by 2 inherited concrete class (child class.)
@@ -980,7 +1000,7 @@ How to achieve?
            Then you create an object of its concrete child class, which implements the abstract methods.
 
 
-* Java Abstraction – Important Notes
+💡 Java Abstraction – Important Notes
 1.Why must a child class implement an abstract method?
 - If a parent class contains an abstract method, every concrete child class must implement it.
 - Otherwise, the child class must also be declared "abstract".
@@ -994,14 +1014,26 @@ How to achieve?
 - Vehicle obj = new Car(): Parent reference and child object. Can directly access only methods available through the Vehicle reference.
 - The second approach is called "Upcasting" and is commonly used for "runtime polymorphism".
 
+4. 
+- 100% abstraction cannot be achieved using abstract class, cause abstract class can inherit any other concrete class.
+- 100% abstraction can be achieved using interface, cause interface do not inherit from any class in java.
+
 
 ➤ INTERFACES 
+   - Interface is type in java and all data members are by default static and final by default and methods are abstract.
+   - Interface also cannot be instantiated.(Interface has nothing to do objects)
+   - don't have any constructor.
+   - both static and non-static methods can be created in interface.
+   - Non-static concrete method is created as default method.
+   e.g. access_specifier  default return_type methodName(arg){}
+
+   - Interface do not inherit from any class.
+   - class can inherit from an interface using implement keyword
+   - One interface can inherit from another interface using extends keyword.
    - Use to achieve abstraction and support multiple inheritance.
-   - Interface has nothing to do objects.
    - Interface is an "contract".
    - In java one class cannot extend multiple classes but it can implement multiple interfaces.
-   - child interface can access the all properties from parent interface, but parent interface cannot 
-     access any properties from child interface.
+   - child interface can access the all properties from parent interface, but parent interface cannot access any properties from child interface.
      e.g.
      interface Parent{}
      interface Chile extends Parent{}
@@ -1015,6 +1047,9 @@ How to achieve?
            class EVCar implements Car{ -- body-- }
            Main(){
               Car c = new FuelCar()/EVcar()
+           }
+   
+   - Multiple inheritance can achieved using interface.
 
 
 * Rules of interfaces:
@@ -1634,7 +1669,7 @@ What happens to r after the method finishes?
        class Human extends object{}
   WHY?
    - common behavior : since class extends object they use common methods of object.
-   -  root class can refer child class
+   - root class can refer child class
 
 ➤ Methods of Objects
 
@@ -1700,3 +1735,180 @@ EXTRA NOTES:
 - dimension operand is unsigned byte that must be >=1 if it represents no of dimensions of which array to be created.
 - byte = 8 bit binary has 2 values 0 & 1. so it can store upto 0 to 2^8-1 = 255. (-1 cause array cannot be of 0 dimension)
 - Why they took "byte instructions" and not long or int for this there is no official documentation out there but we can say that to make JVM compact and save space.-
+
+8) global var only can be created static or non-static
+
+
+
+
+
+
+Scanner class
+- It is an inbuilt class present in java.util
+- It is used to read user input
+
+Fully qualified name
+- a class/interface name written along with its package name
+syntax: packagename.class/interfacename;
+e.g. java.util.Scanner;
+
+import statement
+- it is used to access the properties from one package to another package
+
+syntax: import fullyQualifiedName;
+e.g. import java.util.Scanner
+
+💡 Note: java.lang.package properties can be used without importing.
+
+object of Scanner class
+Scanner ref_var = new Scanner(System.in);
+
+- System.in: Input stream (read the data)
+- System.out: Output stream 
+
+Methods of Scanner class:
+next() - String inputs
+nextByte()
+nextShort()
+nextInt()
+nextLong() 
+nextFloat(), nextDouble() - decimal inputs
+nextChar() - char
+nextBoolean() - true/false
+nextLine() - take cursor to next line
+
+
+INNER CLASS
+- class created inside another class is called inner class.
+- use to group multiple class together.
+4 types :
+1. Static inner class
+2. Non static inner class
+3. local inner class
+4. anonymous inner class
+
+
+1. Static inner class:
+- class created inside another class using static keyword.
+syntax:
+class OuterClassName{
+   static class StaticInnerClassName{
+      // code
+   }
+}
+- it supports both static & non-static members
+- static members are accessed using class name
+- non-static members are accessed by creating object
+NOTE: inner class should be imported if it used in another class
+syntax: import packageName.OuterClassName.InnerClassName;
+
+
+2. Non static inner class
+- class created inside another class without static keyword
+syntax:
+class OuterClassName{
+   class InnerClassName{
+      // code
+   }
+}
+- it supports both static & non-static members
+- static members are accessed using class name
+- non-static members are accessed by creating object but to create obj of non-static inner class first obj of  outer class should be created.
+e.g.
+OuterClassName.NonstaticInnerClassName ref_var = outerClass_ref.new NonstaticInnerClassName();
+
+
+3. local inner class
+- It is class created within method of another class
+Syntax:
+class OuterClass{
+   access_specifier access_modifier return_type methodName(arguments){
+      class LocalInnerClassName{
+         //code
+      }
+   }
+}
+- it support both static and non static methods
+- static members are accessed using class_name
+- non-static members are accessed by creating object
+- member of local inner class can be accessed only within the method where the class is defined.
+
+
+4. anonymous inner class
+
+
+
+
+Functional interface
+- Interface which has only one abstract method.
+
+Object class
+- it is inbuilt class present in java.lang
+- it is super most class in java
+
+methods of Object class
+1. toString()
+2. equals(Object o)
+3. hashCode()
+
+1. toString()
+- it provides string representation of class(address/memory reference)
+- JVM will call toString() method
+- JVM will also call overridden toString() method
+- String representation includes following data
+1.Fully qualified name of class
+2.@
+3.hashcode value/hexadecimal value
+
+2. equals(Object o)
+- It compare the other memory reference with itself and provide the boolean reusability
+NOTE: Each and every memory reference/address is unique in java
+
+String
+- It is an inbuilt class present in java.lang
+- It is child type of Object Class
+- String is "final" class(final class cannot be inherited)
+- StringBuffer and StringBuilder
+
+StringBuilder: Synchronized and thread safe
+StringBuffer : Non Synchronized and not  thread safe
+
+- String is immutable
+
+String s = "Hello"
+s = "hii"
+
+now s will point to "hii" and "Hello" will be consider as de-refered object.
+
+- in heap area there is string constant pool area is present.
+Why string constant pool? 
+ans] 
+String can be created in two ways:
+1. without new Keyword
+- String without new keyword is stored in string constant pool area.
+String s1 = "Hello" (will be stored in string pool)
+String s2 = "Hello" (since content si same s2 will point to same s1 in string pool)
+
+2. with using new keyword (not recommended) 
+- naw it will store in heap area
+String s3 = new String("Java");
+String s4 = new String("Java");
+- but in case of s4 although content is same it will crate diff obj in heap memory.
+
+- Methods of obj class is overridden in string class
+1. toString() 
+- It provides string value(will not give address)
+
+2. equals(Object o) 
+- it compares two str values and return boolean result
+
+3. hashCode()
+- it generates int value based on string data.
+- it two str val same then hashCode val of those two also will be same.
+
+Methods of String class
+1) length() : defines length of string
+2) charAt(idx) : access char from idx value from string
+3) indexOf('char',[starting_idx]) : will give idx of that char
+4) substring(starting_idx,[ending_idx]) : use to access the part of string
+5) equalsIgnoreCase(str) : compare two str val by ignoring cases & returns boolean result.
