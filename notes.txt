@@ -1912,3 +1912,141 @@ Methods of String class
 3) indexOf('char',[starting_idx]) : will give idx of that char
 4) substring(starting_idx,[ending_idx]) : use to access the part of string
 5) equalsIgnoreCase(str) : compare two str val by ignoring cases & returns boolean result.
+
+
+Exception
+- it is unexpected event which accurs during runtime/execution time and stopped the program execution.
+1. Checked exception
+- checked by compiler.
+2. Un-checked exception
+- Checked by JVM during runtime. 
+
+Structure:
+
+           Object
+          throwable
+exception                error
+e.g.                     
+1. RunTimeException(un-checked exception),
+   ↪ ArithmeticException
+   ↪ NullPointerException
+   ↪ IndexOutOfBoundsException
+   ↪ IndexOutOfBoundsException
+      ↪ ArrayIndexOutOfBoundsException
+      ↪ StringIndexOutOfBoundsException
+   ↪ ClasscastException
+   ↪ ClassCastedException
+   ↪ IllegelArgumentException
+
+2. SQLException,
+3. IOException,
+4. InterruptedException,
+5. RemoteException
+
+- RunTimeException is un-checked exception along with all its child exceptions.
+
+- JVM created obj for these class(exception class) automatically whenever the exception accur.
+
+default exception handler:
+- If you not handle exception then JVM handles the exception.(component called by the JVM to handle the exception)
+- It handles exception by providing exception details
+- Exception details include:
+  ↪ Fully qualified name of Exception class
+  ↪ reason for the exception
+  ↪ Line number
+- It calls printStackTrace() METHOD FO THROWABLE CLASS IMPLICITLY
+
+  Exception handling
+- Resolving an unexpected event is called as exception handling
+- exception handling can be done by using try&catch block
+Syntax:
+try{
+
+}catch(Exception Object){
+   // code
+}
+
+
+What is exception prapogation?
+-
+
+
+Multiple exception :
+syntax:
+try{
+
+}catch(Exception obj1){
+   // Solution code
+}
+try{
+
+}catch(Exception obj2){
+   // Solution code
+}
+
+2. try with multiple catch block
+- but it will run first exception only.
+syntax:
+try{
+
+}catch( Exception obj1){}
+ catch( Exception obj2){}
+ catch( Exception obj3){}
+
+3. Nested try catch
+syntax:
+try{
+   // risky line
+}catch(Exception e){
+   // solution code
+   try{
+      // risky line
+   }catch(Exception e){
+      // solution code
+   }
+}
+
+Finally block
+- it is block prefixed/crated with finally keyword
+syntax:
+finally{
+   //code
+}
+- it is used to execute imp line of code irrespective of occurance of exception.
+rule is:
+- try with finally – Valid.
+- try with both catch and finally – Valid.
+- finally alone – Invalid.
+
+* Throw and throws:
+Throw keyword:
+- throw keyword is used to throw an exception object explicitly.
+e.g.
+void Example(){
+   throw new ArithmeticException('cannot divide by zero!')
+}
+// hear we are creating obj of ArithmeticException using new keyword and throwing it using throw keyword.
+- it is used within method body
+e.g.
+void Example(){
+   throw new ArithmeticException('cannot divide by zero!')
+}
+- Can only throw one exception at a time.
+- Throw is followed by instance.(deals with object)
+
+throws:
+- throws keyword is used to declare an exception as well as by pass the caller.
+e.g.
+void Example() throws ArithmeticException{
+}
+//this means Example method don't want to handle own exception it wants to throw exception using its caller method.
+// i.e. if main method is calling Example method then main method will handle this exception.
+- used with method signature.
+e.g.
+void Example() throws ArithmeticException(){
+}
+- Can handle multiple exceptions.
+e.g. 
+void Example() throws ArithmeticException,InterruptedException{
+}
+- Throws is followed by class.
