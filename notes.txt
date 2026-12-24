@@ -2050,3 +2050,72 @@ e.g.
 void Example() throws ArithmeticException,InterruptedException{
 }
 - Throws is followed by class.
+
+FIND WHAT IS PORPOGATE?
+
+
+FILE HANDLING:
+file :
+- contains diff type of data.
+-> working with files like,
+1. creating
+2. deleting
+3. reading
+4. writing
+called as file handling.
+
+IO Streams -> Input Output Streams
+input -> reading
+output -> writing
+
+these are the input and output streams used to work with the files like reading & writing.
+
+USE: Stores data permanently on system and can reuse.
+
+- Two types of IO streams(from java.io):
+1. byte stream
+2. Character Streams
+
+1. Byte streams
+- these are the IO streams used to work with file that contains raw binary data.
+Ex. image file, audio file, video file, executable file
+
+- these are also used to work wth file which contain text data
+e.g .txt
+
+
+Byte streams: 
+
+inputStream                                  
+↪ FileInputStream  
+↪ ByteArrayInputStream 
+↪ BufferedInputStream
+
+outputStream
+↪ FileOutputStream  
+↪ ByteArrayOutputStream
+↪ BufferedOutputStream
+
+- inp and out streams are abstract classes.
+- inp streams are "read" data from file.
+- out streams are "write" data to file.
+
+2. Character Streams
+- these are the IO streams work with file that contain text data.
+
+Character stream:
+
+1. Reader (Abstract class)
+↪ FileReader
+↪ BufferReader
+↪ StringReader
+
+2. Writer (abstract class)
+↪ FileWriter
+↪ BufferWriter
+↪ StringWriter
+↪ PrintWriter
+
+- Reader and writer are abstract class.
+- FileReader can used to read data from the file.
+- FileWriter used to write data to the file.
