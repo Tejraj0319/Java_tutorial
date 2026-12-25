@@ -11,9 +11,9 @@ Remember: Write Once, Run Anywhere (WORA).
 - The compiler generates a .class file containing bytecode.
 - The JVM (Java Virtual Machine) loads and executes the bytecode.
 
-💡 JVM → Executes Java bytecode.
-💡 JRE → Provides the environment and libraries required to run Java applications.
-💡 JDK → Provides tools required to develop Java applications, including the compiler.
+💡 JVM(Java Virtual Machine) → Executes Java bytecode.
+💡 JRE(java runtime environment) → Provides the environment and libraries required to run Java applications.
+💡 JDK(java development kit) → Provides tools required to develop Java applications, including the compiler.
 
 ➤ DATATYPE
 - Datatype defines type of data and size of data which we store inside memory(variable).
@@ -21,15 +21,15 @@ Remember: Write Once, Run Anywhere (WORA).
 
 💡 NOTE : Using datatype in java is mandatory cause java is "statically typed language".
 
-There are 2 types of datatype:
+* There are 2 types of datatype:
 1) primitive datatype
 - Helps programmer to create container to store single value data.
 - Variable crated using primitive datatype is known as primitive variables.
 - All primitive datatype in java are keywords so we cannot alter them.
-- They are fix in size
+- They are fix in size.
 - All primitive datatype in java has default value.
 
-UNICODE : All type of char (multi language e.g.english, मराठी etc.)
+UNICODE : Its a unique code for all type of char (multi language e.g.english, मराठी etc.)
          - In java unicode ranges from 0 to 65535.
 
 ↪ byte
@@ -41,13 +41,13 @@ UNICODE : All type of char (multi language e.g.english, मराठी etc.)
 ↪ short
 - short is primitive datatype in java which is used to store integer literals
 - Size of short is 2 byte is 16 bits
-- range of byte is -32768 min value to 32767 max value
+- range of short is -32768 min value to 32767 max value
 - Default value is 0.
 
 ↪ int
 - int is primitive datatype in java which is used to store integer literals
 - Size of int is 4 byte is 32 bits
-- range of byte is -2147483648 min value to 2147483647 max value
+- range of int is -2147483648 min value to 2147483647 max value
 - Default value is 0.
 
 ↪ long
@@ -108,30 +108,32 @@ You will learn some of them in oops.
    IV. input handling 
 * terminology: 
 1) variable declaration:
+   - creating a variable and declaring its data type is known as variable declaration
    - syntax: datatype variableName 
    e.g. int a;
-   - creating a variable and declaring its data type is known as variable declaration
 
 2)Variable initialization 
-  - syntax datatype variableName = expression/literal 
-  e.g. int a = 10;
   - a process of assigning initial value to the variable is known as variable initialization 
+  - syntax: datatype variableName = expression/literal 
+  e.g. int a = 10;
 3) variable declaration and initialization 
-   - syntax datatype variableName = expression/literal 
+   - syntax: datatype variableName = expression/literal 
 4) re initialization:
   - process in which value is assigned to variable after initialization is known as re-initialization 
 5) variable utilization:
-   - process in which value of variable to another variable.
+   - process in which value of variable assigned to another variable.
 
-Classification of variable
+* Classification of variable
 1) Based on datatype : primitive and non-primitive
 2) Based on scope:
    ↪ local:
    - Variable created inside any another block other than a class block is known as local variable
-   - local variable are stored inside "stack frame" 
+   - local variable are stored inside "stack frame".
    - they are not assigned with default values so we cannot utilize them without initialization 
    - scope of local variable is only in block where it has been declared 
-   - It cannot use access modifiers in its declaration
+   - It cannot use access modifiers in its declaration.
+   WHY?
+   - because their visibility is already strictly limited to the specific block.
         
     ↪   global                  
       ↙        ↘                  
@@ -141,7 +143,7 @@ Classification of variable
    1. static variable:
    - variable created inside class block and content static keyword is known as static variable 
    2. non static variable:
-   - variable created inside class block and does not contain a static keyword is known as non static  - variable inside method area the assignment with default value at a time of class loading 
+   - variable created inside class block and does not contain a static keyword is known as non static
    - We can use global variable without initialization because the assignment with default value 
    - global variable can have any access modifier in its declaration 
    - scope of global variable is a class block.
@@ -171,7 +173,7 @@ Classification of variable
 - The Garbage Collector reclaims the memory occupied by those objects.
 - The reclaimed memory becomes available for new objects.
 
-💡 KEYWORDS: words that we can't use by any means (reserved words by PL) in java there are total 68 keywords.
+💡 KEYWORDS: words that we can't use by any means (reserved words by programming language) in java there are total 68 keywords.
 
 
 ------------------------------------------------------------------------------ Day1 ----------------------------------------------------------------------------------
@@ -255,11 +257,13 @@ Two types:
  1) Implicit (Widening Casting)
      - Rule for implicit conversion: Destination datatype should be wider than source datatype.(e.g. byte -> int)
      - These types of conversions are also known as "widening conversion".
+     - done automatically by JVM.
 
  2) Explicit (Narrowing Casting)
      - Destination datatype should be smaller than source datatype. (int -> byte)
      - Done by process of casting.
      - These types of conversions are also known as "narrowing conversion".
+     - We do it manually.
 
      e.g int i = 300;
          byte b;
@@ -307,6 +311,7 @@ Two types:
 2. IDENTIFIERS
 - An identifier is name given by programmer to various members in programming language.
 - members such as class, variable, method, function, package, and specially for record, annotation,interface 
+
 * rules of identifier:
 - cannot start with a digit 
 - you cannot use keywords as an identifier 
@@ -397,7 +402,7 @@ II.Multi-value literals
 
 
 ------------------------------------------------------------------------------ Day4 -----------------------------------------------------------------------------------
-FOR, WHILE, DO-WHILE, BREAK, CONTINUE
+📌 FOR, WHILE, DO-WHILE, BREAK, CONTINUE
 
 WHILE LOOP:
    1. Definition: Executes a block repeatedly as long as the condition is `true`.
@@ -420,6 +425,10 @@ WHILE LOOP:
    11. Common mistake: A semicolon immediately after `while (condition);` creates an empty loop body.
 
 
+CONTINUE : skip the current iteration and move to the next iteration.
+BREAK: terminate condition/loop
+
+
 ------------------------------------------------------------------------------ Day5 -----------------------------------------------------------------------------------
 
 📌 JAVA FUNCTIONS DEEP DIVE | RECURSION | METHOD OVERLOADING
@@ -430,6 +439,12 @@ WHILE LOOP:
      - Return type of fun is basically datatype of fun.
      - arguments pass, parameters receive
      - mostly we create method out side the main() method
+
+Methods syntax:
+access_specifier/access_modifier void/datatype methodName( //your parameters ){
+
+}
+methodName( //your arguments )
 
 * types of fun
    I.no inp no output
@@ -2119,3 +2134,105 @@ Character stream:
 - Reader and writer are abstract class.
 - FileReader can used to read data from the file.
 - FileWriter used to write data to the file.
+
+
+WRAPPER CLASS:
+- these are inbuilt classes present in java.lang package
+- stores primitive into object form
+
+byte - Byte
+short - Short
+int - Integer
+long - Long
+float - Float
+double - Double
+boolean - Boolean
+
+Autoboxing
+- converting from primitive to object type is known as autoboxing
+e.g. int a = 10;
+      Integer i = a;  // will store the obj
+
+UnBoxing
+- converting obj to primitive type
+- e.g. Double d1 = 10.5;
+       double d2 = d1;
+
+NOTE : Wrapper classes are used as generics in collection framework.
+
+COLLECTION:
+- it is group of obj treated as single unit
+- every data added in collection is obj
+
+Limitations of array:
+1. Do not support heterogeneous data
+2. fixed size
+3. idx based access is mandatory
+4. do not support Generics
+
+advantages of collection:
+1. support both homogeneous and heterogeneous data.
+2. not fix size
+3. index based accessing is optional
+4. supports generics
+5. Supports data structures and java frameworks
+6. code reusability
+
+collection frameworks:
+- it is well defined architecture which provides some set of classes and interfaces to work with a collection or group of objects like adding , removing, searching, sorting and iterating.
+
+<i> = interface
+<c> = class
+
+Iterable <i>
+↪ Collection <i>
+   ↪ List <i>
+      ↪ ArrayList <c>
+      ↪ Vector <c>
+      ↪ LinkedList <c>
+      ↪ Stack <c>
+   ↪ Queue <i>
+      ↪ LinkedList <c>
+      ↪ PriorityQueue <c>
+      ↪ DeQueue <i>
+      ↪ ArrayDeQueue <c>
+   ↪ Set <i>
+      ↪ HashSet <c>
+         ↪  LinkedHashSet <c>
+      ↪ SortedSet <i>
+         ↪  TreeSet
+
+Iterable:
+- It is root interface
+- provides iterating techniques
+
+Collection:
+- parent interface in collection framework
+- it is child type of iterable interface.
+
+List
+- it is interface 
+- child type of collection interface
+- duplicates, multiple null values are allowed
+- preserve insertion order
+
+ArrayList:
+- it is class present in java.util
+- it is child type of List interface
+- duplicates, multiple null values are allowed
+- preserve insertion order 
+- default size is 10
+- Underlying data structure : ResizableArray
+- load fact value is 0.75
+
+NOTE: if initial size is exceeding while adding data in ArrayList then ArrayList size grows in nature with load factor value.
+
+new size = (initial size * load factor) + initial size
+         = (10 * 0.75) + 10
+         = 17
+
+
+GENERICS:
+- Specify that what type of values getting stored in collection.
+- generics are preferred to use whenever homogeneous collection of data is being added in collection 
+- wrapper classes, inbuilt class(String)
