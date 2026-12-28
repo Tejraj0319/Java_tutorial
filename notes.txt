@@ -712,17 +712,17 @@ Note- local variables do not have default values only instance variables have. d
 
 ➤ ENCAPSULATION
      - It is a process of bundling data and methods into single unit.
-     - Both data and behaviour should be togethr(encapsulated) within an object.
+     - Both "data" and "behaviour" should be together(encapsulated) within an object.
      - Restrict direct access and provides controlled ways to read and modify it.
 
 * Rules of Encapsulation:
-    - Declare data as private.
+    - Declare data as private to restrict direct access.
     - Use getters and setters: Keep variables private and provide public getter and setter methods for controlled access and safe modification.
     - Apply proper access modifiers.
 
 
  NOTE: 
-   - Encapsulation does NOT mean completely preventing access to data. It means preventing direct access to var and providing less and restricted control over data by      using getters and setter.
+   - Encapsulation does NOT mean completely preventing access to data. It means preventing direct access to var and providing "less" and "restricted" control over data by using getters and setter.
 
 
 * ACCESS MODIFIERS
@@ -744,6 +744,9 @@ Note- local variables do not have default values only instance variables have. d
           - Cannot access outside the class.
           - Cannot access from different package or even from different class with-in same package.
           e.g. private String name;
+
+💡 Visibility range of access specifiers
+private < default < protected < public
 
 💡 Refer this folder structure very important:
 
@@ -1728,7 +1731,7 @@ EXTRA NOTES:
 
 5) "==" refers to reference.(Will check reference not value)
    and 
-   .equals() : Compares object content
+   .equals() : Compares object content/value.
 
    e.g.
    String s1 = new String("Java");
@@ -1754,7 +1757,7 @@ EXTRA NOTES:
 8) global var only can be created static or non-static
 
 
-
+--------------------------------------------------------------------------------------------------------------------------------------------
 
 
 
@@ -1945,7 +1948,6 @@ e.g.
 1. RunTimeException(un-checked exception),
    ↪ ArithmeticException
    ↪ NullPointerException
-   ↪ IndexOutOfBoundsException
    ↪ IndexOutOfBoundsException
       ↪ ArrayIndexOutOfBoundsException
       ↪ StringIndexOutOfBoundsException
@@ -2236,3 +2238,46 @@ GENERICS:
 - Specify that what type of values getting stored in collection.
 - generics are preferred to use whenever homogeneous collection of data is being added in collection 
 - wrapper classes, inbuilt class(String)
+
+operation:
+add(object) - it adds data to collection.
+get(idx) - access the particular element 
+size() - current length of collection.
+addAll(collection) - used to marge two collections.
+
+Removing Operation:
+remove(index) - it removes the data from mentioned idx.
+remove(object) - it remove the mentioned data/object from collection
+
+removeAll(collection)
+- it is used to remove all the data from collection and returns empty collection
+- it is also used to remove one complete collection from another
+
+clear() - it is used to remove all the data from collection.
+
+NOTE: clear() is non-parameterized and removeAll() is parameterized method.
+
+SEARCHING:
+- Contains(object) - it is used to search the mentioned obj is present or not and it returns boolean result
+
+- containsAll(collection) - it is used to search one collection present in other or not
+
+
+Iterating:
+- collection data can be iterated in 3 ways
+1. for each loop
+2. Iterator
+3. ListIterator
+
+Iterable <i>
+ ↪ iterator <i>
+    ↪ ListIterator <i>
+
+1. for each loop
+- execute set of statements repeatedly util the data gets over in reference variable.
+syntax : 
+for(datatype variableName : collection_name){
+   Sout(variableName)
+}
+- collection data can be iterated only in forward direction.
+
