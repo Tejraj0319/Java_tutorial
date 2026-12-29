@@ -749,7 +749,6 @@ Note- local variables do not have default values only instance variables have. d
 private < default < protected < public
 
 💡 Refer this folder structure very important:
-
 src/
 │
 ├── comp/
@@ -2280,4 +2279,3 @@ for(datatype variableName : collection_name){
    Sout(variableName)
 }
 - collection data can be iterated only in forward direction.
-
