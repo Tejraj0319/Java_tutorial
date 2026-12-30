@@ -835,6 +835,8 @@ Why?
 - but we can involve it from subclass using super() key word.
 - Constructors not inherited, but constructor chaining occurs.
 
+💡 super keyword directly refers to the immediate parent class only
+
 💡 Subclass can access "PUBLIC", "PROTECTED" members from superclass no matter what package subclass is in.
 
 - A subclass does not inherit the "PRIVATE" members of its parent class. - However, if the superclass has public or protected methods for accessing its private fields, these can also be used by the subclass.(methods like getter)
@@ -1755,6 +1757,7 @@ EXTRA NOTES:
 
 8) global var only can be created static or non-static
 
+9) using parent type reference only parent type properties can be accessed and using child type reference both parent and child type properties can be accessed.
 
 --------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -2279,3 +2282,51 @@ for(datatype variableName : collection_name){
    Sout(variableName)
 }
 - collection data can be iterated only in forward direction.
+
+Vector:
+-it is a legacy class present in java.util
+-it is a child type of List interface
+- duplicates are allowed
+- multiple null values are allowed
+- preserves the insertion order
+- default size is 10
+- if initial size gets exceed while adding data in vector then vector size will be doubled
+- Underlying data structure: Resizable array
+
+Enumeration:
+- it is an interface present in java.util
+- it iterates the vector data in forward direction
+
+elements(): it iterates the vector data
+
+syntax:
+Enumeration<generics> ref var = vector ref. elements();
+
+- hasMoreElements(): it checks for the next element in iteration & returns boolean result
+
+nextElement(): it is used to access the next element
+
+
+Stack
+It is a class present in java.util
+it is a child type of Vector class
+duplicates are allowed
+multiple null values are allowed
+preserves the insertion order
+it follows the principle called LIFO
+LIFO: Last In First Out
+Methods of Stack class
+push(object)-it adds the data to the last index of Stack
+peek()-it retums the tap most/last added element from the Stack without removing it.
+pop()- it removes the top most/last added element from Stack
+empty()-it checks for the Stack whether it is empty or not & returns boolean result
+
+Queue
+- It is an interface present in Java util
+- it follows the principle Le. FIFO
+- FIFO First In First Out
+Methods of Outlet:
+- offer(object): it adds the data to the last index of Queue
+- element() : it returns the first added/top most element of the Queue without removing it.
+- poll(): it removes the first added top most element from the Queue.
+- isEmpty(): checks for the Queue whether it is empty or not and returns boolean result.
