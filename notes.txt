@@ -2308,14 +2308,14 @@ nextElement(): it is used to access the next element
 
 
 Stack
-It is a class present in java.util
-it is a child type of Vector class
-duplicates are allowed
-multiple null values are allowed
-preserves the insertion order
-it follows the principle called LIFO
-LIFO: Last In First Out
-Methods of Stack class
+- It is a class present in java.util
+- it is a child type of Vector class
+- duplicates are allowed
+- multiple null values are allowed
+- preserves the insertion order
+- it follows the principle called LIFO
+- LIFO: Last In First Out
+Methods of Stack class:
 push(object)-it adds the data to the last index of Stack
 peek()-it retums the tap most/last added element from the Stack without removing it.
 pop()- it removes the top most/last added element from Stack
